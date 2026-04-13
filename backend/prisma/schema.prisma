@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// 用户模型
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  resumes       Resume[]
+  salaryRecords SalaryRecord[]
+  chatMessages  ChatMessage[]
+  milestones    Milestone[]
+}
+
+// 简历模型
+model Resume {
+  id            String    @id @default(cuid())
+  userId        String
+  filename      String
+  originalName  String
+  content       String?
+  extractedInfo String? // 存储 JSON 字符串
+  status        String    @default("pending") // pending, parsed, error
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  user          User      @relation(fields: [userId], references: [id])
+}
+
+// 薪资记录模型
+model SalaryRecord {
+  id            String    @id @default(cuid())
+  userId        String
+  monthlySalary Float
+  yearEndBonus  Float     @default(0)
+  result        String // 存储 JSON 字符串
+  createdAt     DateTime  @default(now())
+  user          User      @relation(fields: [userId], references: [id])
+}
+
+// 聊天消息模型
+model ChatMessage {
+  id            String    @id @default(cuid())
+  userId        String
+  role          String    // user, assistant
+  content       String
+  createdAt     DateTime  @default(now())
+  user          User      @relation(fields: [userId], references: [id])
+}
+
+// 事件日志模型
+model EventLog {
+  id            String    @id @default(cuid())
+  userId        String?
+  eventType     String    // upload, parse, chat, salary_calculate, milestone
+  module        String    // resume, chat, salary, milestone
+  action        String
+  details       String? // 存储 JSON 字符串
+  createdAt     DateTime  @default(now())
+}
+
+// 人生里程碑模型
+model Milestone {
+  id           String   @id @default(cuid())
+  userId       String
+  period       String   // 时间
+  location     String   // 我在哪里 (公司/学校)
+  role         String   // 我在干啥 (职位/专业)
+  achievements String?  // 获得成就
+  salary       String?  // 薪资
+  notes        String?  // 想说点啥
+  orderIndex   Int      @default(0) // 排序索引
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id])
+}

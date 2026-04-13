@@ -1,0 +1,617 @@
+/* ============================================
+   UI-UX-PRO-MAX DESIGN SYSTEM
+   - Pattern: Interactive Demo + Feature-Rich
+   - Style: Micro-interactions
+   - Colors: Navy Professional (#2563EB) + CTA Orange (#F97316)
+   - Typography: Plus Jakarta Sans
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  /* ============================================
+     COLOR SYSTEM - Navy Professional + CTA Orange
+     ============================================ */
+  
+  /* Primary - Professional Navy Blue */
+  --color-primary: #2563EB;
+  --color-primary-light: #3B82F6;
+  --color-primary-dark: #1D4ED8;
+  
+  /* CTA - Vibrant Orange */
+  --color-cta: #F97316;
+  --color-cta-light: #FB923C;
+  --color-cta-dark: #EA580C;
+  
+  /* Status Colors */
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-info: #06B6D4;
+  
+  /* Neutral - Slate System */
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #F1F5F9;
+  --color-text: #1E293B;
+  --color-text-secondary: #64748B;
+  --color-text-muted: #94A3B8;
+  --color-border: #E2E8F0;
+  --color-border-light: #F1F5F9;
+  
+  /* ============================================
+     TYPOGRAPHY SYSTEM - Plus Jakarta Sans
+     ============================================ */
+  
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  /* Font Scale - Modern Modular */
+  --font-xs: 0.75rem;    /* 12px */
+  --font-sm: 0.875rem;   /* 14px */
+  --font-base: 1rem;      /* 16px */
+  --font-lg: 1.125rem;   /* 18px */
+  --font-xl: 1.25rem;    /* 20px */
+  --font-2xl: 1.5rem;    /* 24px */
+  --font-3xl: 1.875rem;  /* 30px */
+  --font-4xl: 2.25rem;   /* 36px */
+  
+  /* Font Weights */
+  --font-light: 300;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+  
+  /* Line Heights */
+  --line-tight: 1.2;
+  --line-snug: 1.3;
+  --line-normal: 1.5;
+  --line-relaxed: 1.6;
+  --line-loose: 1.75;
+  
+  /* Letter Spacing */
+  --letter-tight: -0.02em;
+  --letter-normal: 0;
+  --letter-wide: 0.01em;
+  
+  /* ============================================
+     SPACING SYSTEM - 8px Grid
+     ============================================ */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  
+  /* ============================================
+     BORDER RADIUS - Soft Modern
+     ============================================ */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+  
+  /* ============================================
+     SHADOW SYSTEM - Elevation Layers
+     ============================================ */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  --shadow-primary: 0 4px 12px rgba(37, 99, 235, 0.2);
+  --shadow-cta: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+
+/* ============================================
+   GLOBAL RESET & BASE
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.15);
+  color: var(--color-text);
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-background);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: var(--line-normal);
+  font-weight: var(--font-normal);
+  font-size: var(--font-base);
+}
+
+/* ============================================
+   TYPOGRAPHY STYLES
+   ============================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--color-text);
+  line-height: var(--line-tight);
+  letter-spacing: var(--letter-tight);
+  margin: 0;
+  font-weight: var(--font-bold);
+}
+
+h1 {
+  font-size: var(--font-4xl);
+  font-weight: var(--font-extrabold);
+}
+
+h2 {
+  font-size: var(--font-3xl);
+}
+
+h3 {
+  font-size: var(--font-2xl);
+  font-weight: var(--font-semibold);
+}
+
+h4 {
+  font-size: var(--font-xl);
+  font-weight: var(--font-semibold);
+}
+
+h5 {
+  font-size: var(--font-lg);
+  font-weight: var(--font-medium);
+}
+
+p {
+  color: var(--color-text-secondary);
+  line-height: var(--line-relaxed);
+  margin-bottom: var(--spacing-4);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: var(--font-medium);
+  transition: all 0.1s ease-out;
+}
+
+a:hover {
+  color: var(--color-primary-light);
+}
+
+/* ============================================
+   BUTTON SYSTEM - Micro-interactions
+   ============================================ */
+
+button {
+  font-family: var(--font-sans);
+  font-weight: var(--font-medium);
+  letter-spacing: var(--letter-wide);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-3) var(--spacing-6);
+  box-shadow: var(--shadow-sm), var(--shadow-primary);
+  transition: all 0.1s ease-out;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-light);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md), var(--shadow-primary);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-cta {
+  background: var(--color-cta);
+  color: white;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-3) var(--spacing-6);
+  box-shadow: var(--shadow-sm), var(--shadow-cta);
+  transition: all 0.1s ease-out;
+}
+
+.btn-cta:hover {
+  background: var(--color-cta-light);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md), var(--shadow-cta);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--color-text);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-3) var(--spacing-6);
+  box-shadow: var(--shadow-xs);
+  transition: all 0.1s ease-out;
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: rgba(37, 99, 235, 0.02);
+}
+
+/* Button Shine Effect */
+.btn-shine {
+  position: relative;
+}
+
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-shine:hover::after {
+  left: 100%;
+}
+
+/* ============================================
+   CARD SYSTEM - Elevation-based
+   ============================================ */
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.15s ease-out;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: rgba(37, 99, 235, 0.15);
+}
+
+.card-elevated {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  transition: all 0.15s ease-out;
+}
+
+.card-elevated:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(37, 99, 235, 0.2);
+}
+
+.card-header {
+  padding: var(--spacing-6) var(--spacing-6) var(--spacing-4);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.card-body {
+  padding: var(--spacing-6);
+}
+
+.card-footer {
+  padding: var(--spacing-4) var(--spacing-6) var(--spacing-6);
+  border-top: 1px solid var(--color-border-light);
+  background: var(--color-surface-hover);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+
+/* ============================================
+   INPUT SYSTEM - Focus States
+   ============================================ */
+
+input, textarea, select {
+  font-family: var(--font-sans);
+  font-weight: var(--font-normal);
+  background: white;
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-3) var(--spacing-4);
+  transition: all 0.1s ease-out;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+input:hover, textarea:hover, select:hover {
+  border-color: var(--color-primary-light);
+}
+
+/* ============================================
+   MICRO-INTERACTIONS - 50-100ms Response
+   ============================================ */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.pulse-soft {
+  animation: pulse-soft 1.8s ease-in-out infinite;
+}
+
+@keyframes bounce-dot {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-4px); }
+}
+
+.bounce-dot {
+  animation: bounce-dot 1.2s ease-in-out infinite;
+}
+
+/* Success/Error State Animations */
+@keyframes successPop {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.success-pop {
+  animation: successPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* 垂直渐变动画 */
+@keyframes gradientVertical {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 0% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+.animate-gradient-vertical {
+  background-size: 100% 200%;
+  animation: gradientVertical 3s ease infinite;
+}
+
+/* 水平渐变动画 */
+@keyframes gradientHorizontal {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 0%; }
+  100% { background-position: 0% 0%; }
+}
+
+.animate-gradient-horizontal {
+  background-size: 200% 100%;
+  animation: gradientHorizontal 3s ease infinite;
+}
+
+/* 星星闪烁动画 */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+/* 流星动画 */
+@keyframes meteor {
+  0% { transform: translateX(0) translateY(0) rotate(-30deg); opacity: 1; }
+  100% { transform: translateX(200px) translateY(100px) rotate(-30deg); opacity: 0; }
+}
+
+.animate-meteor {
+  animation: meteor 6s linear infinite;
+}
+
+/* 节点脉冲动画 */
+@keyframes pulseNode {
+  0%, 100% { box-shadow: 0 0 10px rgba(103, 232, 249, 0.8), 0 0 20px rgba(103, 232, 249, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(103, 232, 249, 1), 0 0 40px rgba(103, 232, 249, 0.7); }
+}
+
+.animate-pulse-node {
+  animation: pulseNode 2s ease-in-out infinite;
+}
+
+/* 登山小人动画 - 沿山坡向上攀登循环，精确匹配30°斜坡斜率（tan30≈0.577） */
+@keyframes climber {
+  0% {
+    left: 0%;
+    bottom: -1%;
+  }
+  25% {
+    left: 27.5%;
+    bottom: 18%;
+  }
+  50% {
+    left: 50%;
+    bottom: 31%;
+  }
+  75% {
+    left: 72.5%;
+    bottom: 44%;
+  }
+  100% {
+    left: 95%;
+    bottom: 60%;
+  }
+}
+
+@keyframes climbStep {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-climber {
+  animation: climber 20s linear infinite, climbStep 0.6s ease-in-out infinite;
+}
+
+/* 腿部交替迈步动画 - 旋转中心对齐身体连接处 */
+@keyframes legLeft {
+  0%, 100% { transform: rotate(8deg); transform-origin: 14px 40px; }
+  50% { transform: rotate(-8deg); transform-origin: 14px 40px; }
+}
+
+@keyframes legRight {
+  0%, 100% { transform: rotate(-8deg); transform-origin: 26px 40px; }
+  50% { transform: rotate(8deg); transform-origin: 26px 40px; }
+}
+
+/* 手臂前后摆动动画 - 旋转中心对齐肩膀连接处 */
+@keyframes armLeft {
+  0%, 100% { transform: rotate(-10deg); transform-origin: 15px 25px; }
+  50% { transform: rotate(10deg); transform-origin: 15px 25px; }
+}
+
+@keyframes armRight {
+  0%, 100% { transform: rotate(10deg); transform-origin: 25px 25px; }
+  50% { transform: rotate(-10deg); transform-origin: 25px 25px; }
+}
+
+.climber-leg-left {
+  animation: legLeft 0.6s ease-in-out infinite;
+}
+
+.climber-leg-right {
+  animation: legRight 0.6s ease-in-out infinite;
+}
+
+.climber-arm-left {
+  animation: armLeft 0.6s ease-in-out infinite;
+}
+
+.climber-arm-right {
+  animation: armRight 0.6s ease-in-out infinite;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.text-primary-gradient {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-cta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-light);
+}
+
+/* ============================================
+   LAYOUT HELPERS
+   ============================================ */
+
+.container-max {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-6);
+}
+
+.section-spacing {
+  margin-bottom: var(--spacing-8);
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Cursor pointer for all interactive elements */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Focus visible for keyboard navigation */
+.focus-visible:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

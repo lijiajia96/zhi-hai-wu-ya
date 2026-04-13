@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+backend/dist/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# Database
+backend/prisma/dev.db
+backend/prisma/dev.db-journal
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+backend/logs/
+backend/server.log
+frontend.log
+
+# Uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Trae AI
+.trae/
+
+# Skills (optional - if you don't want to commit skill files)
+skills/
+ui-ux-skill/
+cli/
+preview/
+文档/
+
+# Cache
+.cache/
+.temp/
